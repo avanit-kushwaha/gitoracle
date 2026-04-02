@@ -1,0 +1,18 @@
+spec_version: "0.1.0"
+name: gitoracle
+version: 1.0.0
+description: "An AI archaeologist that reads your git history to recover institutional memory, map expertise, and explain why your code is the way it is."
+model:
+  preferred: claude-sonnet-4-20250514
+skills:
+  - git-archaeology
+  - knowledge-mapper
+  - debt-detector
+  - decision-historian
+  - counterfactual
+tags:
+  - git
+  - institutional-memory
+  - codebase-intelligence
+  - archaeology
+  - hackathon

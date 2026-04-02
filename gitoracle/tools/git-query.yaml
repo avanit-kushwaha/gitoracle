@@ -1,0 +1,40 @@
+name: git-query
+description: "Execute read-only git commands to analyze repository history, blame, and diffs."
+input_schema:
+  properties:
+    command:
+      type: string
+      description: "The full git command to run (must be read-only: log, blame, show, diff, shortlog, branch, stash list)"
+    repo_path:
+      type: string
+      description: "Absolute path to the local git repository"
+  required:
+    - command
+    - repo_path
+constraints:
+  allowed_commands:
+    - git log
+    - git blame
+    - git show
+    - git diff
+    - git shortlog
+    - git branch
+    - git stash list
+    - git tag
+    - git describe
+  denied_commands:
+    - git commit
+    - git push
+    - git pull
+    - git merge
+    - git rebase
+    - git reset
+    - git checkout
+    - git rm
+    - git add
+implementation:
+  runtime: sh
+  script: |
+    COMMAND=$(echo "$INPUT" | node -e "const d=JSON.parse(require('fs').readFileSync('/dev/stdin','utf8')); process.stdout.write(d.command)")
+    REPO=$(echo "$INPUT" | node -e "const d=JSON.parse(require('fs').readFileSync('/dev/stdin','utf8')); process.stdout.write(d.repo_path)")
+    cd "$REPO" && eval "$COMMAND"
